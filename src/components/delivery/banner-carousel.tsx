@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Bike, Clock, Star, Wallet } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { mapsUrl } from '@/lib/restaurant-data';
-// Imagens hospedadas no CDN do Lovable.
-const paymentBannerAsset = 'https://id-preview--2fff413a-7193-4dd0-902d-b541fb31df57.lovable.app/__l5e/assets-v1/88fe4c02-5c97-4cba-b41f-4a971235e0d6/formas-pagamento.webp';
-const trackingBannerImage = 'https://id-preview--2fff413a-7193-4dd0-902d-b541fb31df57.lovable.app/__l5e/assets-v1/e43fadb3-61f4-4a03-bb79-8fb255d9176b/entrega-tempo-real.webp';
+import { feijoadaPhotoUrl, mapsUrl } from '@/lib/restaurant-data';
+import paymentBannerAsset from '@/assets/payment-methods-banner.png';
 
-// Imagem oficial do Plano 7 Dias (feijoada + Coca-Cola gelada), hospedada no CDN.
-const planBannerImage = 'https://id-preview--c979a7b3-94a4-4a46-923b-53b0de957941.lovable.app/__l5e/assets-v1/6012beb9-1303-4f47-a554-bbad46f8de18/feijoada-coca-plano.jpg';
+const trackingBannerImage = '/images/entrega-tempo-real.webp';
+const planBannerImage = '/images/feijoada-coca-plano.jpg';
 
 const SLIDE_COUNT = 4;
 const AUTO_MS = 8500;
@@ -91,7 +88,17 @@ export function BannerCarousel({ onOpenPlan }: { onOpenPlan: () => void }) {
     >
       <div className="w-full shrink-0 snap-center px-4">
         <button type="button" onClick={onOpenPlan} className="relative block aspect-video w-full overflow-hidden rounded-2xl text-left shadow-card transition active:scale-[.99]" aria-label="Conhecer o Plano 7 Dias">
-          <img src={planBannerImage} alt="Feijoada da Tia Val com Coca-Cola gelada" className="size-full object-cover" loading="lazy" />
+          <img
+            src={planBannerImage}
+            alt="Feijoada da Tia Val com Coca-Cola gelada"
+            className="size-full object-cover"
+            loading="lazy"
+            onError={(e) => {
+              if (e.currentTarget.src !== feijoadaPhotoUrl) {
+                e.currentTarget.src = feijoadaPhotoUrl;
+              }
+            }}
+          />
           <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden />
           <span className="absolute inset-x-0 bottom-0 p-4 text-white">
             <span className="rounded-md bg-primary px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-primary-foreground">Plano 7 Dias</span>
