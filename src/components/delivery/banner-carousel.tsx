@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Bike, Clock, Star, Wallet } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { feijoadaPhotoUrl, mapsUrl } from '@/lib/restaurant-data';
+import { mapsUrl } from '@/lib/restaurant-data';
 import paymentBannerAsset from '@/assets/payment-methods-banner.png';
 
 const trackingBannerImage = '/images/entrega-tempo-real.webp';
@@ -90,14 +90,9 @@ export function BannerCarousel({ onOpenPlan }: { onOpenPlan: () => void }) {
         <button type="button" onClick={onOpenPlan} className="relative block aspect-video w-full overflow-hidden rounded-2xl text-left shadow-card transition active:scale-[.99]" aria-label="Conhecer o Plano 7 Dias">
           <img
             src={planBannerImage}
-            alt="Feijoada da Tia Val com Coca-Cola gelada"
+            alt="Plano 7 Dias Tia Val - 7 marmitas com refrigerante"
             className="size-full object-cover"
             loading="lazy"
-            onError={(e) => {
-              if (e.currentTarget.src !== feijoadaPhotoUrl) {
-                e.currentTarget.src = feijoadaPhotoUrl;
-              }
-            }}
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden />
           <span className="absolute inset-x-0 bottom-0 p-4 text-white">

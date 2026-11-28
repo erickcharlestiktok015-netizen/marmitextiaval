@@ -1,6 +1,7 @@
 import videoCaseirinho from '@/assets/video-caseirinho.mp4.asset.json';
 import posterCaseirinho from '@/assets/poster-caseirinho.jpg.asset.json';
 import photoFeijoada from '@/assets/feijoada.jpg.asset.json';
+import mealChicken from '@/assets/meal-chicken.jpg';
 import videoTropeiro from '@/assets/video-tropeiro.mp4.asset.json';
 import posterTropeiro from '@/assets/poster-tropeiro.jpg.asset.json';
 
@@ -17,6 +18,7 @@ export type Meal = {
 };
 
 const assetUrl = (url: string) => new URL(url, 'https://tia-val-eats-digital.lovable.app').toString();
+export const feijoadaPhotoUrl = assetUrl(photoFeijoada.url);
 
 // Vídeos da feijoada e do frango assado com salpicão (hospedados no CDN do Lovable).
 const mediaHost = 'https://id-preview--2fff413a-7193-4dd0-902d-b541fb31df57.lovable.app';
@@ -86,13 +88,13 @@ export const tropeiroMeal: Meal = {
   ],
 };
 
-// Sexta-feira: Feijoada
+// Sexta-feira: Feijoada (a foto oficial da Tia Val no prato do dia)
 export const feijoadaMeal: Meal = {
   id: 'feijoada',
   name: 'Feijoada',
   description: 'Feijoada completa, com couve, laranja e torresmo.',
-  video: videoFeijoada,
-  poster: posterFeijoada,
+  image: feijoadaPhotoUrl,
+  poster: feijoadaPhotoUrl,
   badge: 'O mais pedido',
   sizes: [
     { id: 'pequena', label: 'Completa pequena · 500ml', price: 16 },
@@ -107,8 +109,8 @@ export const frangoSalpicaoMeal: Meal = {
   id: 'frango-salpicao',
   name: 'Arroz, feijão, salpicão e frango assado',
   description: 'Frango assado douradinho com salpicão cremoso, arroz soltinho e feijão.',
-  video: videoFrangoSalpicao,
-  poster: posterFrangoSalpicao,
+  image: mealChicken,
+  poster: mealChicken,
   badge: 'O mais pedido',
   sizes: [
     { id: 'pequena', label: 'Pequena · 500ml', price: 16 },
@@ -167,8 +169,6 @@ export function getTomorrowMeal(date = new Date()): Meal {
 
 // Pratos do dia atual (dinâmico)
 export const meals: Meal[] = [getTodayMeal()];
-
-export const feijoadaPhotoUrl = assetUrl(photoFeijoada.url);
 
 export type TomorrowDish = {
   id: string;

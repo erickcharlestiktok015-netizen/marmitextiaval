@@ -24,14 +24,39 @@ const whatsappHelp = (text: string) => `https://api.whatsapp.com/send/?phone=553
 function DishVideo({ meal, className, controls = false }: { meal: Meal; className?: string; controls?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
     if (v.paused) { void v.play().catch(() => {}); setPaused(false); } else { v.pause(); setPaused(true); }
   };
+  const showVideo = Boolean(meal.video && !videoError);
   return <div className={`relative overflow-hidden bg-muted ${className ?? ''}`}>
-    <video ref={ref} className="size-full object-cover" src={meal.video} poster={meal.poster} autoPlay muted loop playsInline preload="metadata" aria-label={`${meal.name} — vídeo do prato`} onCanPlay={e => { if (!paused) e.currentTarget.play().catch(() => {}); }} onEnded={e => { if (!paused) { e.currentTarget.currentTime = 0; void e.currentTarget.play().catch(() => {}); } }} />
-    {controls && <button type="button" onClick={e => { e.stopPropagation(); toggle(); }} aria-label={paused ? 'Tocar vídeo' : 'Pausar vídeo'} className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full bg-card/90 text-foreground shadow-card backdrop-blur">{paused ? <Play className="size-4" /> : <Pause className="size-4" />}</button>}
+    {showVideo ? (
+      <video
+        ref={ref}
+        className="size-full object-cover"
+        src={meal.video}
+        poster={meal.poster || meal.image}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={`${meal.name} — vídeo do prato`}
+        onError={() => setVideoError(true)}
+        onCanPlay={e => { if (!paused) e.currentTarget.play().catch(() => {}); }}
+        onEnded={e => { if (!paused) { e.currentTarget.currentTime = 0; void e.currentTarget.play().catch(() => {}); } }}
+      />
+    ) : (
+      <img
+        src={meal.image || meal.poster}
+        alt={meal.name}
+        className="size-full object-cover"
+        loading="lazy"
+      />
+    )}
+    {controls && showVideo && <button type="button" onClick={e => { e.stopPropagation(); toggle(); }} aria-label={paused ? 'Tocar vídeo' : 'Pausar vídeo'} className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full bg-card/90 text-foreground shadow-card backdrop-blur">{paused ? <Play className="size-4" /> : <Pause className="size-4" />}</button>}
   </div>;
 }
 
